@@ -7,17 +7,17 @@ Report crawler requests from your website’s server or middleware to OpenWebTra
 Run this in the website project you want to monitor.
 
 ```sh
-npm install github:openwebtrack/openwebtrack#crawler
+npm install github:openwebtrack/crawler
 ```
 
-In OpenWebTrack, open the website’s **Settings → Crawlers → Server proxy** and create a crawler token. Keep the token in the website server’s environment as `OPENWEBTRACK_CRAWLER_TOKEN`. On OpenWebTrack Cloud, set `websiteId` to the UUID shown in the crawler endpoint. The package uses `https://cloud.openwebtrack.one/` to build the collection URL. For a self-hosted instance, set `endpoint` to the full crawler endpoint shown in the card. Use the website’s **Crawler traffic → Server proxy** report after deployment.
+In OpenWebTrack, open the website’s **Settings → Crawlers → Server-side tracking** and create a crawler token. Keep the token in the website server’s environment as `OPENWEBTRACK_CRAWLER_TOKEN`. On OpenWebTrack Cloud, set `websiteId` to the UUID shown in the crawler endpoint. The package uses `https://cloud.openwebtrack.one/` to build the collection URL. For a self-hosted instance, set `endpoint` to the full crawler endpoint shown in the card. Use the website’s **Crawler traffic → Server-side tracking** report after deployment.
 
 ## Install from a local checkout
 
-From the OpenWebTrack repository, create the package archive.
+From this repository, create the package archive.
 
 ```sh
-npm pack ./packages/crawler
+npm pack
 ```
 
 In the website project you want to monitor, install the archive.
@@ -81,11 +81,6 @@ The tracker considers `GET` and `HEAD` requests from known answer fetchers, inde
 
 The event contains the public URL’s origin and path and the original User-Agent. OpenWebTrack classifies the request and stores hourly counts. Classification uses the reported User-Agent and does not verify crawler IP ownership.
 
-## Release from the OpenWebTrack repository
+## Tests
 
-Commit the package changes on `main` and run the package tests before pushing the distribution branch. The branch contains the contents of `packages/crawler` at its root.
-
-```sh
-npm --prefix packages/crawler test
-git push origin "$(git subtree split --prefix=packages/crawler HEAD):refs/heads/crawler"
-```
+Run the test suite with `npm test`.

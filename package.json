@@ -11,9 +11,14 @@
 		".": {
 			"types": "./index.d.ts",
 			"default": "./index.js"
+		},
+		"./agents": {
+			"types": "./agents.d.ts",
+			"default": "./agents.js"
 		}
 	},
 	"files": [
+		"agents.d.ts",
 		"agents.js",
 		"index.js",
 		"index.d.ts"
@@ -23,8 +28,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/openwebtrack/openwebtrack.git",
-		"directory": "packages/crawler"
+		"url": "git+https://github.com/openwebtrack/crawler.git"
 	},
 	"publishConfig": {
 		"access": "public"
